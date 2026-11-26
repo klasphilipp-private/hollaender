@@ -8,3 +8,4 @@ work/
 *.pem
 *.key
 *deploy-config*.json
+dist/

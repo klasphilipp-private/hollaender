@@ -1,4 +1,4 @@
-"""Build public website files for IONOS or GitHub Pages."""
+"""Build public website files for IONOS, Cloudflare Pages or GitHub Pages."""
 from pathlib import Path
 from shutil import copytree, copy2
 import argparse
@@ -7,21 +7,22 @@ import re
 root=Path(__file__).resolve().parents[1]
 parser=argparse.ArgumentParser()
 parser.add_argument('--output',type=Path,default=root.parent/'outputs'/'ionos')
-parser.add_argument('--target',choices=['ionos','pages'],default='ionos')
+parser.add_argument('--target',choices=['ionos','pages','cloudflare'],default='ionos')
 args=parser.parse_args()
 out=args.output.resolve()
-if out==root or root in out.parents:
+if out==root or (root in out.parents and not (args.target == 'cloudflare' and out == root/'dist')):
     raise SystemExit('Output must be outside the repository.')
 out.mkdir(parents=True,exist_ok=True)
 html=(root/'index.html').read_text()
-if args.target == 'ionos':
+if args.target in {'ionos', 'cloudflare'}:
     html=html.replace('noindex,follow,max-image-preview:large','index,follow,max-image-preview:large')
     html=html.replace('https://klasphilipp-private.github.io/hollaender/','https://www.nadinehollaender.de/')
 (out/'index.html').write_text(html)
 for name in ['impressum.html', 'datenschutz.html']:
     page = (root/name).read_text()
     if name == 'datenschutz.html':
-        hosting = (root/'content/hosting-ionos.html').read_text().strip()
+        hosting_file = 'hosting-ionos.html' if args.target == 'ionos' else 'hosting-cloudflare.html'
+        hosting = (root/'content'/hosting_file).read_text().strip()
         page, count = re.subn(r'<!--HOSTING_START-->.*?<!--HOSTING_END-->', lambda _: hosting, page, flags=re.S)
         if count != 1:
             raise SystemExit('Expected exactly one hosting section.')
@@ -35,7 +36,7 @@ for asset in (root/'assets').rglob('*'):
         target.parent.mkdir(parents=True,exist_ok=True)
         copy2(asset,target)
 copy2(root/'favicon.ico',out/'favicon.ico')
-(out/'robots.txt').write_text('User-agent: *\nAllow: /\n' + ('Sitemap: https://www.nadinehollaender.de/sitemap.xml\n' if args.target == 'ionos' else ''))
+(out/'robots.txt').write_text('User-agent: *\nAllow: /\n' + ('Sitemap: https://www.nadinehollaender.de/sitemap.xml\n' if args.target in {'ionos', 'cloudflare'} else ''))
 (out/'sitemap.xml').write_text('''<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url><loc>https://www.nadinehollaender.de/</loc><image:image><image:loc>https://www.nadinehollaender.de/assets/nadine-hollaender.jpg</image:loc></image:image></url>

@@ -1,3 +1,19 @@
+# Deployment
+
+## Cloudflare Pages – aktuelles Ziel (26. November 2026)
+
+Konto: NadineHolländer (`a011e2f2577ef672451f1d0335eb500c`).
+Vorbild: Schnittkaue, Pages mit GitHub-Verbindung und automatischen Produktionsdeployments aus `main`.
+Repository: `klasphilipp-private/hollaender`. Framework: keines. Build-Befehl: `sh scripts/build-cloudflare.sh`. Ausgabeordner: `dist`. Stammverzeichnis: Repository-Wurzel. Keine Secrets für den statischen Build erforderlich. Web Analytics nicht einschalten.
+
+Produktionsdomain: `www.nadinehollaender.de`, zusätzlich `nadinehollaender.de`. Beide als benutzerdefinierte Domains in Pages hinterlegen. Cloudflare DNS übernimmt die Zone; Registrar und Mail bleiben IONOS. Vor Nameserverwechsel alle bestehenden MX-/SPF-/DKIM-/DMARC-/autodiscover-Einträge vollständig übernehmen, Mailrecords nur DNS. Website-CNAMEs auf den tatsächlich vergebenen Pages-Host setzen. HTTPS und beide Domainvarianten nach dem Wechsel prüfen.
+
+GitHub-Anbindung/DNS-Aktivierung sind noch nicht abgeschlossen. Status am Ende der Einrichtung aktualisieren. Kein erfolgreicher Cloudflare-Launch wird hier vorab behauptet.
+
+Rechtstexte: Cloudflare für Hosting, IONOS für Mail. Quelle: https://www.cloudflare.com/cloudflare-customer-dpa/ und https://www.cloudflare.com/privacypolicy/. Keine feste IONOS-Webhosting-Logfrist für Cloudflare übernehmen. Bei neuen Diensten oder Tracking Impressum/Datenschutz erneut prüfen.
+
+## Bisheriges IONOS-Verfahren (Alternative, nicht das aktuelle Hostingziel)
+
 # Veröffentlichung bei IONOS
 
 Die Website ist statisch. Derselbe Build kann von einem Rechner, diesem Chat oder einem GitHub-Repository mit den berechtigten Zugangsdaten hochgeladen werden. IONOS-Produktion und GitHub Pages zeigen auf ausdrücklichen Nutzerwunsch beide den für die Hauptdomain vorbereiteten IONOS-Datenschutzabschnitt. Die Seiten enthalten keine Umzugs- oder Entwurfshinweise.
